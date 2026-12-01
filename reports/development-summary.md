@@ -6,16 +6,36 @@
 
 | Metric | Value |
 |---|---|
-| **Total Development Logs** | `48` |
+| **Total Development Logs** | `49` |
 | **Earliest Recorded Entry** | `2026-10-14` |
-| **Latest Recorded Entry** | `2026-11-30` |
-| **Recorded Learning Items** | `144` |
-| **Recorded Development Tasks** | `144` |
+| **Latest Recorded Entry** | `2026-12-01` |
+| **Recorded Learning Items** | `147` |
+| **Recorded Development Tasks** | `147` |
 | **Entries with Missing Sections** | `0` |
 
 ## Recent Development Activities
 
 Recent entries in reverse chronological order:
+
+### [2026-12-01](../logs/2026-12-01.md)
+
+**Development Highlights:**
+- Audited slow query logs and identified top 5 high-latency reporting queries.
+- Added composite index on (tenant_id, created_at DESC) to optimize the dashboard timeline feed.
+- Refactored ORM queries to prevent N+1 query patterns by using eager loading joins.
+
+**Learning Highlights:**
+- Deep-dived into relational database B-tree index internals, leaf node splits, and composite index column ordering.
+- Analyzed EXPLAIN ANALYZE execution plans, focusing on sequential scans versus index scan costs.
+- Studied index selectivity, partial indexes, and covering indexes (INCLUDE clause).
+
+**Problems Addressed:**
+- Eliminated sequential table scans across 500,000+ records, reducing p95 query latency from 840ms to 28ms.
+- Resolved connection pool exhaustion caused by unindexed filtering on large unpartitioned tables.
+
+**Next Steps:**
+- Implement automated slow-query alerting via Slack webhook.
+- Evaluate table partitioning strategies for historical audit logs older than 90 days.
 
 ### [2026-11-30](../logs/2026-11-30.md)
 
@@ -197,30 +217,11 @@ Recent entries in reverse chronological order:
 - Implement task queue depth metrics tracking in Prometheus.
 - Add end-to-end integration tests verifying graceful shutdown handling during worker deployments.
 
-### [2026-11-21](../logs/2026-11-21.md)
-
-**Development Highlights:**
-- Refactored user billing module into decoupled domain, use-case, and infrastructure layers.
-- Implemented repository pattern interface to abstract direct database ORM dependencies from domain logic.
-- Wrote unit tests verifying core business logic rules without requiring a live database connection.
-
-**Learning Highlights:**
-- Studied Clean Architecture principles: separation of concerns, dependency inversion, and business logic isolation.
-- Researched Domain-Driven Design (DDD) concepts: Entities, Value Objects, Aggregates, Repositories, and Domain Events.
-- Explored hexagonal architecture (Ports and Adapters) for swappable database and messaging adapters.
-
-**Problems Addressed:**
-- Eliminated tight coupling between business discount calculations and database schema representation.
-- Improved test execution speed by 10x by testing pure domain entities using fast in-memory mocks.
-
-**Next Steps:**
-- Migrate order processing service to adopt the new Clean Architecture structure.
-- Document architectural decision records (ADRs) in the repository docs folder.
-
 ## Complete Logs Index
 
 | Date | Log File | Learning Topics | Dev Tasks | Status |
 |---|---|---|---|---|
+| `2026-12-01` | [2026-12-01.md](../logs/2026-12-01.md) | 3 | 3 | Complete |
 | `2026-11-30` | [2026-11-30.md](../logs/2026-11-30.md) | 3 | 3 | Complete |
 | `2026-11-29` | [2026-11-29.md](../logs/2026-11-29.md) | 3 | 3 | Complete |
 | `2026-11-28` | [2026-11-28.md](../logs/2026-11-28.md) | 3 | 3 | Complete |
