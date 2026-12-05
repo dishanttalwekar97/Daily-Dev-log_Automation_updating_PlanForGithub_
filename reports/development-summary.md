@@ -6,16 +6,36 @@
 
 | Metric | Value |
 |---|---|
-| **Total Development Logs** | `51` |
+| **Total Development Logs** | `52` |
 | **Earliest Recorded Entry** | `2026-10-14` |
-| **Latest Recorded Entry** | `2026-12-04` |
-| **Recorded Learning Items** | `153` |
-| **Recorded Development Tasks** | `153` |
+| **Latest Recorded Entry** | `2026-12-05` |
+| **Recorded Learning Items** | `156` |
+| **Recorded Development Tasks** | `156` |
 | **Entries with Missing Sections** | `0` |
 
 ## Recent Development Activities
 
 Recent entries in reverse chronological order:
+
+### [2026-12-05](../logs/2026-12-05.md)
+
+**Development Highlights:**
+- Implemented rate-limiting middleware in the API gateway service.
+- Configured sliding-window rate tracking using in-memory and Redis persistence.
+- Added comprehensive automated unit tests for burst traffic and threshold enforcement.
+
+**Learning Highlights:**
+- Studied token bucket and leaky bucket algorithms for distributed API rate limiting.
+- Researched HTTP 429 Too Many Requests response headers (Retry-After, X-RateLimit-Remaining).
+- Explored Redis-backed distributed atomic counters using Lua scripting.
+
+**Problems Addressed:**
+- Resolved race condition in concurrent request quota tracking by replacing GET/SET with an atomic Lua script.
+- Fixed timestamp precision truncation issue in sliding-window interval calculations.
+
+**Next Steps:**
+- Deploy rate limiting middleware to staging environment and conduct load testing with locust.
+- Add per-client API key tier quotas (free vs premium limits).
 
 ### [2026-12-04](../logs/2026-12-04.md)
 
@@ -197,30 +217,11 @@ Recent entries in reverse chronological order:
 - Add contract testing using Pact to verify consumer-provider schema expectations in CI.
 - Implement strict runtime type checking in high-throughput background processing routines.
 
-### [2026-11-24](../logs/2026-11-24.md)
-
-**Development Highlights:**
-- Integrated background asynchronous task worker for asynchronous report generation and PDF exports.
-- Implemented message payload validation using Pydantic schema models before queue ingestion.
-- Configured dead letter queue routing with max 3 retry attempts and exponential backoff.
-
-**Learning Highlights:**
-- Studied message queue delivery guarantees: at-least-once, at-most-once, and effectively-once processing.
-- Explored dead letter queues (DLQ), exponential backoff retry policies, and message deduplication.
-- Researched worker concurrency models and prefetch count tuning for worker nodes.
-
-**Problems Addressed:**
-- Fixed task starvation issue where long-running export tasks blocked high-priority notification jobs.
-- Resolved duplicate message processing by implementing idempotent task handlers with Redis deduplication keys.
-
-**Next Steps:**
-- Implement task queue depth metrics tracking in Prometheus.
-- Add end-to-end integration tests verifying graceful shutdown handling during worker deployments.
-
 ## Complete Logs Index
 
 | Date | Log File | Learning Topics | Dev Tasks | Status |
 |---|---|---|---|---|
+| `2026-12-05` | [2026-12-05.md](../logs/2026-12-05.md) | 3 | 3 | Complete |
 | `2026-12-04` | [2026-12-04.md](../logs/2026-12-04.md) | 3 | 3 | Complete |
 | `2026-12-03` | [2026-12-03.md](../logs/2026-12-03.md) | 3 | 3 | Complete |
 | `2026-12-01` | [2026-12-01.md](../logs/2026-12-01.md) | 3 | 3 | Complete |
