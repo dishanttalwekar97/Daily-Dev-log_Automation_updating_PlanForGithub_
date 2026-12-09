@@ -6,16 +6,36 @@
 
 | Metric | Value |
 |---|---|
-| **Total Development Logs** | `55` |
+| **Total Development Logs** | `56` |
 | **Earliest Recorded Entry** | `2026-10-14` |
-| **Latest Recorded Entry** | `2026-12-08` |
-| **Recorded Learning Items** | `165` |
-| **Recorded Development Tasks** | `165` |
+| **Latest Recorded Entry** | `2026-12-09` |
+| **Recorded Learning Items** | `168` |
+| **Recorded Development Tasks** | `168` |
 | **Entries with Missing Sections** | `0` |
 
 ## Recent Development Activities
 
 Recent entries in reverse chronological order:
+
+### [2026-12-09](../logs/2026-12-09.md)
+
+**Development Highlights:**
+- Defined clear protobuf service contracts for internal inventory and pricing communication.
+- Implemented gRPC unary and server-streaming service handlers with strict deadline propagation.
+- Created automated code-generation build steps compiling .proto files into typed client stubs.
+
+**Learning Highlights:**
+- Studied binary serialization protocols, Protocol Buffers (protobuf), and HTTP/2 multiplexing benefits.
+- Researched gRPC streaming patterns: unary, server-streaming, client-streaming, and bidirectional streaming.
+- Explored service discovery, client-side load balancing, and gRPC deadline propagation.
+
+**Problems Addressed:**
+- Eliminated network bandwidth overhead of verbose JSON payloads, reducing internal payload size by 62%.
+- Fixed head-of-line blocking between internal microservices by leveraging HTTP/2 multiplexed TCP connections.
+
+**Next Steps:**
+- Implement gRPC interceptors for distributed tracing and centralized error handling.
+- Configure envoy proxy for gRPC-web compatibility with browser clients.
 
 ### [2026-12-08](../logs/2026-12-08.md)
 
@@ -197,30 +217,11 @@ Recent entries in reverse chronological order:
 - Implement persistent snapshot serialization for the Trie index to accelerate server startup time.
 - Add fuzzy string matching support using Levenshtein distance on top of the Trie structure.
 
-### [2026-11-28](../logs/2026-11-28.md)
-
-**Development Highlights:**
-- Implemented structured JSON logging across all backend services with correlation ID tracking.
-- Added HTTP request duration histogram metrics and error rate counters exposed on /metrics endpoint.
-- Integrated OpenTelemetry trace context middleware into inbound and outbound HTTP clients.
-
-**Learning Highlights:**
-- Studied the Three Pillars of Observability: structured metrics, distributed traces, and contextualized logs.
-- Researched OpenTelemetry (OTel) instrumentation standards, span propagators, and baggage items.
-- Explored Prometheus metric types: Counter, Gauge, Histogram, and Summary with quantile calculations.
-
-**Problems Addressed:**
-- Eliminated fragmented log lines across microservices by propagating X-Correlation-ID headers across network boundaries.
-- Diagnosed intermittent 504 gateway timeout by tracing downstream third-party payment gateway latency spikes.
-
-**Next Steps:**
-- Build Grafana dashboard visualizing service error rates, p95/p99 latency distributions, and active connections.
-- Configure alertmanager rules for error budget burns and high memory utilization.
-
 ## Complete Logs Index
 
 | Date | Log File | Learning Topics | Dev Tasks | Status |
 |---|---|---|---|---|
+| `2026-12-09` | [2026-12-09.md](../logs/2026-12-09.md) | 3 | 3 | Complete |
 | `2026-12-08` | [2026-12-08.md](../logs/2026-12-08.md) | 3 | 3 | Complete |
 | `2026-12-07` | [2026-12-07.md](../logs/2026-12-07.md) | 3 | 3 | Complete |
 | `2026-12-06` | [2026-12-06.md](../logs/2026-12-06.md) | 3 | 3 | Complete |
