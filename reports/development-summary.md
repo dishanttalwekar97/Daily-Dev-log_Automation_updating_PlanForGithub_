@@ -6,16 +6,36 @@
 
 | Metric | Value |
 |---|---|
-| **Total Development Logs** | `63` |
+| **Total Development Logs** | `64` |
 | **Earliest Recorded Entry** | `2026-10-14` |
-| **Latest Recorded Entry** | `2026-12-16` |
-| **Recorded Learning Items** | `189` |
-| **Recorded Development Tasks** | `189` |
+| **Latest Recorded Entry** | `2026-12-17` |
+| **Recorded Learning Items** | `192` |
+| **Recorded Development Tasks** | `192` |
 | **Entries with Missing Sections** | `0` |
 
 ## Recent Development Activities
 
 Recent entries in reverse chronological order:
+
+### [2026-12-17](../logs/2026-12-17.md)
+
+**Development Highlights:**
+- Audited slow query logs and identified top 5 high-latency reporting queries.
+- Added composite index on (tenant_id, created_at DESC) to optimize the dashboard timeline feed.
+- Refactored ORM queries to prevent N+1 query patterns by using eager loading joins.
+
+**Learning Highlights:**
+- Deep-dived into relational database B-tree index internals, leaf node splits, and composite index column ordering.
+- Analyzed EXPLAIN ANALYZE execution plans, focusing on sequential scans versus index scan costs.
+- Studied index selectivity, partial indexes, and covering indexes (INCLUDE clause).
+
+**Problems Addressed:**
+- Eliminated sequential table scans across 500,000+ records, reducing p95 query latency from 840ms to 28ms.
+- Resolved connection pool exhaustion caused by unindexed filtering on large unpartitioned tables.
+
+**Next Steps:**
+- Implement automated slow-query alerting via Slack webhook.
+- Evaluate table partitioning strategies for historical audit logs older than 90 days.
 
 ### [2026-12-16](../logs/2026-12-16.md)
 
@@ -197,30 +217,11 @@ Recent entries in reverse chronological order:
 - Build Grafana dashboard visualizing service error rates, p95/p99 latency distributions, and active connections.
 - Configure alertmanager rules for error budget burns and high memory utilization.
 
-### [2026-12-07](../logs/2026-12-07.md)
-
-**Development Highlights:**
-- Upgraded legacy password hashing from SHA-256 to Argon2id with calibrated memory and time parameters.
-- Configured secure HTTP security response headers across reverse proxy and application entrypoints.
-- Implemented input sanitization and strict allow-list validation for user-supplied URLs to prevent SSRF attacks.
-
-**Learning Highlights:**
-- Studied OWASP Top 10 vulnerabilities: injection, broken authentication, cryptographic failures, and SSRF.
-- Researched secure password hashing functions: Argon2id, bcrypt, and scrypt with memory cost tuning.
-- Explored Content Security Policy (CSP), HTTP Strict Transport Security (HSTS), and X-Content-Type-Options headers.
-
-**Problems Addressed:**
-- Eliminated potential Server-Side Request Forgery (SSRF) risk by blocking internal IP ranges (127.0.0.1, 169.254.169.254, RFC 1918).
-- Resolved security audit findings regarding missing secure cookie flags and weak transport headers.
-
-**Next Steps:**
-- Set up automated SAST (Static Application Security Testing) scanning using Bandit in CI.
-- Perform secret audit to ensure zero API keys or credentials exist in git history.
-
 ## Complete Logs Index
 
 | Date | Log File | Learning Topics | Dev Tasks | Status |
 |---|---|---|---|---|
+| `2026-12-17` | [2026-12-17.md](../logs/2026-12-17.md) | 3 | 3 | Complete |
 | `2026-12-16` | [2026-12-16.md](../logs/2026-12-16.md) | 3 | 3 | Complete |
 | `2026-12-15` | [2026-12-15.md](../logs/2026-12-15.md) | 3 | 3 | Complete |
 | `2026-12-14` | [2026-12-14.md](../logs/2026-12-14.md) | 3 | 3 | Complete |
