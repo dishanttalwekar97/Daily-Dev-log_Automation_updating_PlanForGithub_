@@ -6,16 +6,36 @@
 
 | Metric | Value |
 |---|---|
-| **Total Development Logs** | `66` |
+| **Total Development Logs** | `67` |
 | **Earliest Recorded Entry** | `2026-10-14` |
-| **Latest Recorded Entry** | `2026-12-19` |
-| **Recorded Learning Items** | `198` |
-| **Recorded Development Tasks** | `198` |
+| **Latest Recorded Entry** | `2026-12-20` |
+| **Recorded Learning Items** | `201` |
+| **Recorded Development Tasks** | `201` |
 | **Entries with Missing Sections** | `0` |
 
 ## Recent Development Activities
 
 Recent entries in reverse chronological order:
+
+### [2026-12-20](../logs/2026-12-20.md)
+
+**Development Highlights:**
+- Implemented dual-token authentication flow with short-lived access tokens (15m) and rotating refresh tokens.
+- Created token revocation blacklist stored in fast in-memory cache with automatic TTL expiration.
+- Added cryptographic signature verification middleware for microservice-to-microservice internal calls.
+
+**Learning Highlights:**
+- Reviewed OAuth 2.1 RFC specifications and Proof Key for Code Exchange (PKCE) flow for single-page applications.
+- Studied JWT security best practices: asymmetric RSA/ECDSA signing, short expiry windows, and token revocation.
+- Analyzed HttpOnly, Secure, and SameSite cookie attributes against Cross-Site Scripting (XSS) and CSRF attacks.
+
+**Problems Addressed:**
+- Resolved refresh token replay attack vulnerability by enforcing immediate token family revocation on reuse detection.
+- Fixed clock skew issues causing intermittent valid token rejections across distributed nodes.
+
+**Next Steps:**
+- Implement multi-factor authentication (MFA) with TOTP QR-code generation.
+- Conduct automated security scan with OWASP ZAP on authentication endpoints.
 
 ### [2026-12-19](../logs/2026-12-19.md)
 
@@ -197,30 +217,11 @@ Recent entries in reverse chronological order:
 - Build Grafana dashboard visualizing service error rates, p95/p99 latency distributions, and active connections.
 - Configure alertmanager rules for error budget burns and high memory utilization.
 
-### [2026-12-10](../logs/2026-12-10.md)
-
-**Development Highlights:**
-- Implemented rate-limiting middleware in the API gateway service.
-- Configured sliding-window rate tracking using in-memory and Redis persistence.
-- Added comprehensive automated unit tests for burst traffic and threshold enforcement.
-
-**Learning Highlights:**
-- Studied token bucket and leaky bucket algorithms for distributed API rate limiting.
-- Researched HTTP 429 Too Many Requests response headers (Retry-After, X-RateLimit-Remaining).
-- Explored Redis-backed distributed atomic counters using Lua scripting.
-
-**Problems Addressed:**
-- Resolved race condition in concurrent request quota tracking by replacing GET/SET with an atomic Lua script.
-- Fixed timestamp precision truncation issue in sliding-window interval calculations.
-
-**Next Steps:**
-- Deploy rate limiting middleware to staging environment and conduct load testing with locust.
-- Add per-client API key tier quotas (free vs premium limits).
-
 ## Complete Logs Index
 
 | Date | Log File | Learning Topics | Dev Tasks | Status |
 |---|---|---|---|---|
+| `2026-12-20` | [2026-12-20.md](../logs/2026-12-20.md) | 3 | 3 | Complete |
 | `2026-12-19` | [2026-12-19.md](../logs/2026-12-19.md) | 3 | 3 | Complete |
 | `2026-12-18` | [2026-12-18.md](../logs/2026-12-18.md) | 3 | 3 | Complete |
 | `2026-12-17` | [2026-12-17.md](../logs/2026-12-17.md) | 3 | 3 | Complete |
