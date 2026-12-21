@@ -6,16 +6,36 @@
 
 | Metric | Value |
 |---|---|
-| **Total Development Logs** | `67` |
+| **Total Development Logs** | `68` |
 | **Earliest Recorded Entry** | `2026-10-14` |
-| **Latest Recorded Entry** | `2026-12-20` |
-| **Recorded Learning Items** | `201` |
-| **Recorded Development Tasks** | `201` |
+| **Latest Recorded Entry** | `2026-12-21` |
+| **Recorded Learning Items** | `204` |
+| **Recorded Development Tasks** | `204` |
 | **Entries with Missing Sections** | `0` |
 
 ## Recent Development Activities
 
 Recent entries in reverse chronological order:
+
+### [2026-12-21](../logs/2026-12-21.md)
+
+**Development Highlights:**
+- Implemented rate-limiting middleware in the API gateway service.
+- Configured sliding-window rate tracking using in-memory and Redis persistence.
+- Added comprehensive automated unit tests for burst traffic and threshold enforcement.
+
+**Learning Highlights:**
+- Studied token bucket and leaky bucket algorithms for distributed API rate limiting.
+- Researched HTTP 429 Too Many Requests response headers (Retry-After, X-RateLimit-Remaining).
+- Explored Redis-backed distributed atomic counters using Lua scripting.
+
+**Problems Addressed:**
+- Resolved race condition in concurrent request quota tracking by replacing GET/SET with an atomic Lua script.
+- Fixed timestamp precision truncation issue in sliding-window interval calculations.
+
+**Next Steps:**
+- Deploy rate limiting middleware to staging environment and conduct load testing with locust.
+- Add per-client API key tier quotas (free vs premium limits).
 
 ### [2026-12-20](../logs/2026-12-20.md)
 
@@ -197,30 +217,11 @@ Recent entries in reverse chronological order:
 - Implement gRPC interceptors for distributed tracing and centralized error handling.
 - Configure envoy proxy for gRPC-web compatibility with browser clients.
 
-### [2026-12-11](../logs/2026-12-11.md)
-
-**Development Highlights:**
-- Implemented structured JSON logging across all backend services with correlation ID tracking.
-- Added HTTP request duration histogram metrics and error rate counters exposed on /metrics endpoint.
-- Integrated OpenTelemetry trace context middleware into inbound and outbound HTTP clients.
-
-**Learning Highlights:**
-- Studied the Three Pillars of Observability: structured metrics, distributed traces, and contextualized logs.
-- Researched OpenTelemetry (OTel) instrumentation standards, span propagators, and baggage items.
-- Explored Prometheus metric types: Counter, Gauge, Histogram, and Summary with quantile calculations.
-
-**Problems Addressed:**
-- Eliminated fragmented log lines across microservices by propagating X-Correlation-ID headers across network boundaries.
-- Diagnosed intermittent 504 gateway timeout by tracing downstream third-party payment gateway latency spikes.
-
-**Next Steps:**
-- Build Grafana dashboard visualizing service error rates, p95/p99 latency distributions, and active connections.
-- Configure alertmanager rules for error budget burns and high memory utilization.
-
 ## Complete Logs Index
 
 | Date | Log File | Learning Topics | Dev Tasks | Status |
 |---|---|---|---|---|
+| `2026-12-21` | [2026-12-21.md](../logs/2026-12-21.md) | 3 | 3 | Complete |
 | `2026-12-20` | [2026-12-20.md](../logs/2026-12-20.md) | 3 | 3 | Complete |
 | `2026-12-19` | [2026-12-19.md](../logs/2026-12-19.md) | 3 | 3 | Complete |
 | `2026-12-18` | [2026-12-18.md](../logs/2026-12-18.md) | 3 | 3 | Complete |
